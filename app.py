@@ -157,14 +157,56 @@ h3 {
     white-space: normal !important;
 }
 
-button[data-baseweb="tab"] {
+/* ==========================================================
+   TEAL TABS — HIGH-CONTRAST TEXT
+   ========================================================== */
+
+button[data-baseweb="tab"],
+button[data-baseweb="tab"] *,
+button[role="tab"],
+button[role="tab"] * {
+    color: #086A64 !important;
+    -webkit-text-fill-color: #086A64 !important;
+    opacity: 1 !important;
     font-weight: 750 !important;
-    color: #555A5E !important;
 }
 
-button[data-baseweb="tab"][aria-selected="true"] {
-    color: #A34D1F !important;
+button[data-baseweb="tab"] {
+    background: transparent !important;
+    border-radius: 8px 8px 0 0 !important;
 }
+
+button[data-baseweb="tab"]:hover,
+button[role="tab"]:hover {
+    background: #E3F2EE !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"],
+button[role="tab"][aria-selected="true"] {
+    background: #D9EDE7 !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"],
+button[data-baseweb="tab"][aria-selected="true"] *,
+button[role="tab"][aria-selected="true"],
+button[role="tab"][aria-selected="true"] * {
+    color: #064F4B !important;
+    -webkit-text-fill-color: #064F4B !important;
+    font-weight: 850 !important;
+    opacity: 1 !important;
+}
+
+div[data-baseweb="tab-highlight"] {
+    background: #087F78 !important;
+}
+
+div[data-baseweb="tab-border"] {
+    background: #C6D8D1 !important;
+}
+
+/* ==========================================================
+   END OF TAB STYLING
+   ========================================================== */
 
 [data-testid="stPlotlyChart"],
 [data-testid="stPyplotGlobalFigure"] {
@@ -1304,7 +1346,6 @@ elif page == "Data & Methodology":
         "Regression-Ready Dataset"
     )
 
-    # Original archive counts and final model counts
     a, b, c, d = st.columns(4)
 
     a.metric(
