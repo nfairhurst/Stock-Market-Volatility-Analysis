@@ -24,7 +24,7 @@ We cleaned the data, calculated daily price range percentages, and aggregated ob
 Daily price range was calculated as:
 
 $$
-\text{Daily Price Range (\%)} = \frac{\text{High} - \text{Low}}{\text{Open}} \times 100
+\text{Daily Price Range}\;(\%) = \frac{\text{High} - \text{Low}}{\text{Open}} \times 100
 $$
 
 Our final dataset contained **1,375 observations**:
