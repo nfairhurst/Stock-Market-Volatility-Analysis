@@ -30,11 +30,9 @@ Our objective was to identify **broad statistical patterns using multiple linear
 
 We measured intraday price movement using:
 
-\[
-\text{Daily Price Range (\%)} =
-\frac{\text{High} - \text{Low}}{\text{Open}}
-\times 100
-\]
+$$
+\text{Daily Price Range (\%)} = \frac{\text{High} - \text{Low}}{\text{Open}} \times 100
+$$
 
 This measures the difference between a stock's highest and lowest price during a trading day, expressed as a percentage of its opening price.
 
@@ -188,9 +186,9 @@ The Box–Cox analysis suggested a transformation parameter near **−1**, motiv
 
 We then fitted a regression using:
 
-\[
+$$
 Y^* = \frac{1}{Y}
-\]
+$$
 
 where \(Y\) represents average daily price range percentage.
 
