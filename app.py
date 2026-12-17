@@ -86,8 +86,6 @@ st.markdown("""
     padding-bottom: 1rem !important;
 }
 
-/* SIDEBAR */
-
 [data-testid="stSidebar"] {
     background: #202020 !important;
     border-right: 3px solid #E78029;
@@ -104,8 +102,6 @@ st.markdown("""
     border-radius: 6px;
 }
 
-/* HEADINGS */
-
 h1, h2, h3 {
     color: #202020 !important;
     letter-spacing: -.025em;
@@ -120,8 +116,6 @@ h1 {
 h3 {
     font-size: 1.08rem !important;
 }
-
-/* METRICS */
 
 [data-testid="stMetric"] {
     background: #FFFCF7;
@@ -142,14 +136,10 @@ h3 {
     color: #5A6166 !important;
 }
 
-/* CONTENT CARDS */
-
 [data-testid="stVerticalBlockBorderWrapper"] {
     background: #FFFCF7;
     border-radius: 11px;
 }
-
-/* TABLES */
 
 [data-testid="stTable"] table {
     background: #FFFCF7 !important;
@@ -167,109 +157,20 @@ h3 {
     white-space: normal !important;
 }
 
-/* ============================================================
-   TEAL TABS — OLD AND NEW STREAMLIT COMPATIBILITY
-   ============================================================ */
-
-/* Tab text: older Streamlit versions */
-
-button[data-baseweb="tab"],
-button[data-baseweb="tab"] *,
-button[data-baseweb="tab"] p {
-    color: #086A64 !important;
-    -webkit-text-fill-color: #086A64 !important;
-    opacity: 1 !important;
+button[data-baseweb="tab"] {
     font-weight: 750 !important;
+    color: #555A5E !important;
 }
 
-/* Tab text: newer Streamlit versions */
-
-[data-testid="stTab"],
-[data-testid="stTab"] *,
-[data-testid="stTab"] p,
-[data-testid="stTabs"] [role="tab"],
-[data-testid="stTabs"] [role="tab"] * {
-    color: #086A64 !important;
-    -webkit-text-fill-color: #086A64 !important;
-    opacity: 1 !important;
-    font-weight: 750 !important;
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #A34D1F !important;
 }
-
-/* All tab buttons */
-
-button[data-baseweb="tab"],
-[data-testid="stTab"],
-[data-testid="stTabs"] [role="tab"] {
-    background: transparent !important;
-    border-radius: 8px 8px 0 0 !important;
-    padding: 0.55rem 0.9rem !important;
-}
-
-/* Hover effects */
-
-button[data-baseweb="tab"]:hover,
-[data-testid="stTab"]:hover,
-[data-testid="stTabs"] [role="tab"]:hover {
-    background: #E3F2EE !important;
-}
-
-/* Selected tab backgrounds */
-
-button[data-baseweb="tab"][aria-selected="true"],
-[data-testid="stTab"][aria-selected="true"],
-[data-testid="stTab"][data-selected="true"],
-[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
-    background: #D9EDE7 !important;
-    border-radius: 8px 8px 0 0 !important;
-}
-
-/* Selected tab text */
-
-button[data-baseweb="tab"][aria-selected="true"],
-button[data-baseweb="tab"][aria-selected="true"] *,
-button[data-baseweb="tab"][aria-selected="true"] p,
-[data-testid="stTab"][aria-selected="true"],
-[data-testid="stTab"][aria-selected="true"] *,
-[data-testid="stTab"][data-selected="true"],
-[data-testid="stTab"][data-selected="true"] *,
-[data-testid="stTabs"] [role="tab"][aria-selected="true"],
-[data-testid="stTabs"] [role="tab"][aria-selected="true"] * {
-    color: #064F4B !important;
-    -webkit-text-fill-color: #064F4B !important;
-    font-weight: 850 !important;
-    opacity: 1 !important;
-}
-
-/* Selected tab underline */
-
-div[data-baseweb="tab-highlight"] {
-    background: #087F78 !important;
-}
-
-[data-testid="stTab"][aria-selected="true"],
-[data-testid="stTab"][data-selected="true"] {
-    border-bottom: 3px solid #087F78 !important;
-}
-
-/* Tab divider */
-
-div[data-baseweb="tab-border"] {
-    background: #C6D8D1 !important;
-}
-
-/* ============================================================
-   END OF TAB STYLING
-   ============================================================ */
-
-/* CHARTS */
 
 [data-testid="stPlotlyChart"],
 [data-testid="stPyplotGlobalFigure"] {
     background: #FFFCF7;
     border-radius: 11px;
 }
-
-/* ALERTS */
 
 [data-testid="stAlert"],
 [data-testid="stAlert"] > div {
@@ -283,21 +184,15 @@ div[data-baseweb="tab-border"] {
     color: #202020 !important;
 }
 
-/* DOWNLOAD BUTTON */
-
 [data-testid="stDownloadButton"] button {
     background: #087F78 !important;
     color: white !important;
     border: 0 !important;
 }
 
-/* EXPANDERS */
-
 [data-testid="stExpander"] {
     background: #FFFCF7;
 }
-
-/* EQUATIONS */
 
 .katex-display {
     font-size: .93em;
@@ -1409,6 +1304,7 @@ elif page == "Data & Methodology":
         "Regression-Ready Dataset"
     )
 
+    # Original archive counts and final model counts
     a, b, c, d = st.columns(4)
 
     a.metric(
