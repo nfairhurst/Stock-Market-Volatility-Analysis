@@ -7,316 +7,73 @@
 
 ### [View Our Interactive Streamlit Dashboard](https://math-350-stock-market-volatility-analysis.streamlit.app/)
 
----
-
 ## Project Overview
 
-This project investigates whether average daily stock price ranges differ across weekdays and the 11 sectors of the S&P 500.
+This project investigates how average daily stock price ranges differ across weekdays and the 11 sectors of the S&P 500.
 
-Our original research question focused on whether certain weekdays experience larger average price movements and whether these patterns differ depending on market sector.
+Our primary research question was whether certain weekdays experience larger average price movements and whether these patterns differ across sectors. We also investigated how price-range trends have changed over time.
 
-We also expanded our research to examine whether historical price-range trends differ across sectors.
+We used multiple linear regression to identify broad statistical patterns rather than predict individual stock prices.
 
-Our objective was to identify **broad statistical patterns using multiple linear regression**, rather than forecast individual stock prices using traditional financial time-series models.
+## Dataset and Methodology
 
-### Research Questions
+We obtained historical S&P 500 stock data from Kaggle, containing approximately 2.96 million stock-price observations and information on 503 companies.
 
-1. Do average daily price ranges differ significantly across weekdays?
-2. Do average daily price ranges differ significantly across market sectors?
-3. Does the relationship between weekday and daily price range depend on sector?
-4. Do historical daily price-range trends differ across sectors?
+We cleaned the data, calculated daily price range percentages, and aggregated observations by sector, weekday, and year.
 
-### Response Variable
-
-We measured intraday price movement using:
+Daily price range was calculated as:
 
 $$
 \text{Daily Price Range (\%)} = \frac{\text{High} - \text{Low}}{\text{Open}} \times 100
 $$
 
-This measures the difference between a stock's highest and lowest price during a trading day, expressed as a percentage of its opening price.
+Our final dataset contained **1,375 observations**:
 
-**Important:** Daily high–low price range is a proxy for intraday price movement. It is not equivalent to traditional financial volatility measured by the standard deviation of returns.
+- **Training data:** 1,320 observations (2001–2024)
+- **Testing data:** 55 observations (2025)
 
----
+Our regression analysis considered weekday, sector, year, previous-year trading volume, and interaction effects.
 
-## Dataset
+We also investigated a reciprocal transformation and sector-specific historical trends.
 
-### Data Source
+## Key Findings
 
-The original dataset was obtained from Kaggle:
+| Variable | p-value | Result |
+|---|---:|---|
+| Sector | < 0.001 | Significant |
+| Weekday | 0.2102 | Not significant |
+| Weekday × Sector | ≈ 1.000 | Not significant |
+| Sector × Year | < 0.001 | Significant |
 
-[S&P 500 Stocks: 25 Years of Data (Updated Daily)](https://www.kaggle.com/datasets/darkmatternet/s-and-p-500-stocks-25-years-of-data-updated-daily)
+Our original regression found statistically significant differences across sectors, but not across weekdays or weekday-by-sector interactions.
 
-The version downloaded for this project contained:
+We also found that historical price-range trends differed significantly between sectors.
 
-- **2,959,733 historical stock-price observations**
-- **503 company records**
-- Historical trading data from S&P 500 companies
-- Company sector classifications
+## 2025 Prediction Results
 
-### Original Files
+We evaluated four regression models using the 2025 testing data.
 
-**`sp500_stocks.csv`**
-
-Contains historical daily trading information, including:
-
-- Trading date
-- Stock ticker symbol
-- Opening price
-- Highest price
-- Lowest price
-- Trading volume
-
-**`sp500_companies.csv`**
-
-Contains company information, including:
-
-- Stock ticker symbol
-- Company name
-- Sector classification
-
----
-
-## Data Cleaning and Preparation
-
-The original dataset required cleaning and restructuring before it could be used for multiple linear regression.
-
-The cleaning process was performed in R and independently translated into Python.
-
-### Cleaning Steps
-
-1. **Merged stock prices with company information**
-   - Matched each stock ticker to its sector classification.
-
-2. **Removed duplicate observations**
-   - Ensured that each stock-date combination appeared only once.
-
-3. **Removed invalid trading records**
-   - Excluded missing or invalid prices.
-   - Required positive opening prices.
-   - Excluded invalid trading volume.
-   - Kept valid Monday–Friday trading observations.
-
-4. **Restricted the time period**
-   - Used records from 2000 through 2025.
-   - Excluded incomplete 2026 observations.
-
-5. **Calculated daily price range**
-   - Applied the high–low percentage formula to each stock-day observation before averaging.
-
-6. **Aggregated the observations**
-   - Calculated average daily price range by:
-     - Sector
-     - Weekday
-     - Year
-
-7. **Created previous-year trading volume**
-   - Matched each sector-weekday observation with the average trading volume from the previous calendar year.
-   - Expressed volume in millions of shares.
-
-8. **Created the regression-ready dataset**
-   - Retained observations from 2001 through 2025.
-   - Created the variable `year_minus_2001`.
-
-The cleaned dataset is included as:
-
-`sp500_working.csv`
-
-| Dataset | Years | Observations |
-|---|---|---:|
-| Training | 2001–2024 | 1,320 |
-| Testing | 2025 | 55 |
-| **Total** | **2001–2025** | **1,375** |
-
-Year 2000 was used to calculate previous-year trading volume for 2001 but was not included in the regression observations.
-
----
-
-## Explanatory Variables
-
-Our multiple linear regression models used the following explanatory variables:
-
-| Variable | Purpose |
-|---|---|
-| Weekday | Investigate whether daily price ranges differ by day of the week |
-| Sector | Account for differences across industries |
-| Year − 2001 | Account for historical trends |
-| Previous-Year Trading Volume | Control for historical trading activity |
-| Weekday × Sector | Test whether weekday effects differ across sectors |
-| Sector × Year | Test whether historical trends differ across sectors |
-
----
-
-## Statistical Methodology
-
-We used **multiple linear regression**.
-
-### Original Regression Model
-
-The original model included:
-
-- Weekday
-- Sector
-- Year
-- Previous-year trading volume
-- Weekday × Sector interaction
-
-The interaction allowed us to test whether weekday patterns differed depending on market sector.
-
-### Reference Categories
-
-- **Weekday:** Friday
-- **Sector:** Information Technology
-
-These categories served as the reference groups for comparisons.
-
-### Model Revision
-
-After fitting the original model, we examined the regression assumptions.
-
-Our diagnostic analysis included:
-
-- Residual Q–Q plots
-- Shapiro–Wilk normality tests
-- Breusch–Pagan heteroskedasticity tests
-- Box–Cox transformations
-
-The Box–Cox analysis suggested a transformation parameter near **−1**, motivating a reciprocal transformation of the response variable.
-
-We then fitted a regression using:
-
-$$
-Y^* = \frac{1}{Y}
-$$
-
-where \(Y\) represents average daily price range percentage.
-
-### Expanded Regression Model
-
-We also added a **Sector × Year interaction** to investigate whether sectors experienced different historical trends.
-
-This produced four models for comparison:
-
-1. Original regression
-2. Reciprocal regression
-3. Original regression with Sector × Year
-4. Reciprocal regression with Sector × Year
-
----
-
-## Regression Results
-
-### Original Regression Hypothesis Tests
-
-| Test | F-statistic | p-value | Result |
-|---|---:|---:|---|
-| Sector | 18.806 | < 0.001 | Significant |
-| Weekday | 1.466 | 0.2102 | Not significant |
-| Weekday × Sector | 0.030 | ≈ 1.000 | Not significant |
-| Sector × Year | 6.314 | < 0.001 | Significant |
-
-### Interpretation
-
-**Sector**
-
-The sector p-value was less than 0.001, providing strong statistical evidence that average daily price ranges differ across sectors.
-
-**Weekday**
-
-The weekday p-value was approximately 0.2102, which is greater than our significance level of 0.05.
-
-We therefore did not find statistically significant evidence of an overall weekday effect in the original model.
-
-**Weekday × Sector**
-
-The interaction p-value was approximately 1.000.
-
-We did not find evidence that weekday patterns differed significantly across sectors.
-
-**Sector × Year**
-
-The interaction was statistically significant, suggesting that historical daily price-range trends differed across sectors.
-
-### Regression Diagnostics
-
-Both the original and reciprocal regressions showed evidence of violations of the normality and constant-variance assumptions.
-
-Although the reciprocal transformation improved the appearance of the residual Q–Q plot, it did not fully resolve these issues.
-
-Therefore, conventional OLS significance tests should be interpreted cautiously.
-
----
-
-## 2025 Prediction Accuracy
-
-We reserved 2025 as an independent testing year to evaluate how well our models predicted observations they had not seen during training.
-
-We evaluated prediction accuracy using:
-
-- **MAE — Mean Absolute Error:** Average absolute prediction error.
-- **RMSE — Root Mean Squared Error:** Prediction error measure that penalizes larger mistakes more heavily.
-
-Lower values indicate better predictive performance.
-
-### Model Comparison
-
-| Regression Model | 2025 RMSE |
+| Model | RMSE |
 |---|---:|
-| **Original Regression** | **0.4707** |
-| Reciprocal Regression | 0.4755 |
-| Original + Sector × Year | 0.5548 |
-| Reciprocal + Sector × Year | 0.4979 |
+| **Original Regression** | **0.471** |
+| Reciprocal Regression | 0.476 |
+| Original + Sector × Year | 0.555 |
+| Reciprocal + Sector × Year | 0.498 |
 
-RMSE values are measured in percentage points of daily price range.
+The **original regression had the lowest prediction error**, with an RMSE of approximately 0.471 percentage points.
 
-### Main Finding
-
-The **original regression produced the lowest 2025 RMSE**, approximately 0.471 percentage points.
-
-Although adding Sector × Year helped identify statistically significant historical differences, it did not improve prediction accuracy on the 2025 testing data.
-
-This demonstrates that a more complex model does not necessarily produce better predictions.
-
-RMSE is an error measurement, not an accuracy percentage.
-
----
+Adding more complex interactions did not improve prediction accuracy on the 2025 data.
 
 ## Limitations
 
-This project has several important limitations:
+Our analysis used aggregated sector-level observations rather than individual-stock time series. Daily high–low price range is also not the same as traditional return-based volatility.
 
-- Aggregation removes individual-stock differences and short-term daily time-series information.
-- Daily high–low range is not the same as return-based volatility.
-- Residual diagnostics showed non-normality and heteroskedasticity.
-- Conventional OLS p-values should therefore be interpreted cautiously.
-- Regression relationships do not establish causation.
-- Results from a single holdout year do not guarantee future forecasting performance.
-- Individual-stock time-series models could be investigated in future research.
-
----
-
-## Project Contributors
-
-**Nathan Fairhurst**
-- Data cleaning
-- GitHub repository
-- Streamlit dashboard
-
-**Dave Thomas**
-- R programming
-
-**Aleksandre Japaridze**
-- Python programming
-
----
+Regression diagnostics identified violations of normality and constant-variance assumptions, so statistical significance results should be interpreted cautiously.
 
 ## Conclusion
 
-Our analysis found statistically significant relationships between market sector and average daily price range, along with evidence of different historical trends across sectors.
+Our results suggest that market sector and historical trends play a more significant role than weekday patterns in explaining average daily price ranges.
 
-However, our original regression did not find a statistically significant overall weekday effect or weekday-by-sector interaction.
+The original regression also performed best when predicting the 2025 observations.
 
-The original regression also achieved the lowest prediction error on the 2025 testing observations.
-
-Overall, our research demonstrates how multiple linear regression can be used to investigate broad financial-market patterns.
+For additional information, visualizations, statistical tests, and model comparisons, visit our [interactive Streamlit dashboard](https://math-350-stock-market-volatility-analysis.streamlit.app/).
